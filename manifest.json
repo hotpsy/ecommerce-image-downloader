@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "电商图片下载",
+  "version": "1.3.7",
+  "description": "电商图片下载：在京东、淘宝/天猫商品详情页抓取主图、SKU 图、详情图、视频，支持任意勾选合并打包与自选保存目录。",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "电商图片下载：点击打开侧边栏",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": ["storage", "downloads", "sidePanel"],
+  "host_permissions": [
+    "*://*.jd.com/*",
+    "*://*.jingdonghealth.cn/*",
+    "*://*.360buyimg.com/*",
+    "*://*.taobao.com/*",
+    "*://*.tmall.com/*",
+    "*://*.alicdn.com/*",
+    "*://*.tbcdn.cn/*",
+    "*://*.taobaocdn.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.jd.com/*",
+        "*://*.jingdonghealth.cn/*",
+        "*://*.taobao.com/*",
+        "*://*.tmall.com/*"
+      ],
+      "js": ["content/hook.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "*://*.jd.com/*",
+        "*://*.jingdonghealth.cn/*",
+        "*://*.taobao.com/*",
+        "*://*.tmall.com/*"
+      ],
+      "js": ["content/collector.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "side_panel": {
+    "default_path": "sidepanel/panel.html"
+  }
+}

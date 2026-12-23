@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>电商图片下载</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+            <path d="M8 9.5l3 3 5-5"></path>
+            <path d="M12 14v4"></path>
+            <path d="M9.5 15.5L12 18l2.5-2.5"></path>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-name">电商图片下载</div>
+          <div class="brand-sub" id="productCount">还没有采集到商品</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="btnRefresh" title="重新读取当前商品页">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+          <path d="M21 3v6h-6"></path>
+        </svg>
+      </button>
+    </header>
+
+    <section class="toolbar">
+      <label class="check" title="全选 / 取消全选商品">
+        <input type="checkbox" id="checkAll">
+        <span>全选</span>
+      </label>
+      <button class="btn primary" id="btnPack" title="把勾选的单图，或勾选商品中的指定分类打包成一个 ZIP">打包下载</button>
+      <button class="btn ghost" id="btnDirect" title="按原文件夹结构直接下载，不打包">直接下载</button>
+      <button class="btn ghost" id="btnClear" title="清空已采集的商品列表">清空</button>
+    </section>
+
+    <section class="filter-row">
+      <span class="filter-label">分类</span>
+      <label class="cat-toggle"><input type="checkbox" class="global-cat" value="main" checked><span>主图</span></label>
+      <label class="cat-toggle"><input type="checkbox" class="global-cat" value="sku" checked><span>SKU图</span></label>
+      <label class="cat-toggle"><input type="checkbox" class="global-cat" value="desc" checked><span>详情图</span></label>
+      <label class="cat-toggle"><input type="checkbox" class="global-cat" value="video"><span>视频</span></label>
+      <span class="picked-hint" id="pickedHint" hidden></span>
+      <button class="link-btn" id="btnClearPicked" hidden>清空单图</button>
+    </section>
+
+    <section class="settings">
+      <button class="settings-toggle" id="btnSettings" aria-expanded="true">
+        <span class="gear" aria-hidden="true">⚙</span> 下载设置
+        <span class="caret" id="settingsCaret">▾</span>
+      </button>
+      <div class="settings-body" id="settingsBody">
+        <div class="setting-line dir-line">
+          <label>保存位置</label>
+          <div class="dir-picker">
+            <div class="dir-display" id="dirDisplay" title="">Chrome 默认下载目录</div>
+            <button class="mini-btn select-dir" id="btnChooseDir" title="打开系统文件夹选择窗口，一次选择后直接写入">选择文件夹…</button>
+            <button class="mini-btn" id="btnResetDir" title="恢复使用 Chrome 默认下载目录" hidden>恢复默认</button>
+          </div>
+        </div>
+        <div class="setting-line" id="dirPathLine" hidden>
+          <label for="dirPath">电脑路径</label>
+          <input id="dirPath" type="text" placeholder="粘贴真实路径，例如 D:\图片\电商商品图" maxlength="260" autocomplete="off">
+          <button class="mini-btn" id="btnCopyPath" title="复制完整保存路径" hidden>复制</button>
+        </div>
+        <div class="setting-line">
+          <label for="downloadDir">子目录</label>
+          <input id="downloadDir" type="text" placeholder="可选，例如：电商图片 / 2026" maxlength="120" autocomplete="off">
+        </div>
+        <div class="setting-line">
+          <label for="packName">压缩包名</label>
+          <input id="packName" type="text" value="电商图片包" maxlength="60" autocomplete="off">
+        </div>
+        <label class="saveas-line" title="不使用上方所选文件夹，改为每个文件都弹出系统保存对话框">
+          <input type="checkbox" id="saveAs">
+          <span>逐文件弹窗选择保存位置（兼容模式）</span>
+        </label>
+        <p class="setting-note" id="dirNote">点「选择文件夹…」可在系统对话框里选任意磁盘目录，一次选择后直接写入；不选择则存到 Chrome 默认下载目录。</p>
+      </div>
+    </section>
+
+    <main class="list" id="list"></main>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty-art" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="10" width="48" height="44" rx="6"></rect>
+          <circle cx="22" cy="24" r="4"></circle>
+          <path d="M8 44l14-12 10 8 12-10 16 14"></path>
+        </svg>
+      </div>
+      <p class="empty-title">还没有采集到商品</p>
+      <p class="empty-desc">打开京东（<code>item.jd.com/…html</code>）或淘宝/天猫（<code>item.taobao.com/item.htm?id=…</code>）商品详情页，页面加载完成后会自动抓取主图、SKU 图、详情图和视频。</p>
+    </div>
+
+    <footer class="statusbar" id="status">就绪</footer>
+  </div>
+
+  <div class="hover-preview" id="hoverPreview" hidden>
+    <div class="hp-stage">
+      <img class="hp-img" id="hpImg" alt="">
+      <div class="hp-loading" id="hpLoading">加载大图…</div>
+    </div>
+    <div class="hp-caption" id="hpCaption"></div>
+  </div>
+
+  <div class="video-modal" id="videoModal" hidden>
+    <div class="vm-box" role="dialog" aria-modal="true" aria-label="视频预览">
+      <div class="vm-head">
+        <span class="vm-title" id="vmTitle">视频预览</span>
+        <button type="button" class="vm-close" id="vmClose" title="关闭">✕</button>
+      </div>
+      <div class="vm-stage">
+        <video class="vm-player" id="vmPlayer" controls playsinline preload="metadata"></video>
+        <div class="vm-tip" id="vmTip">正在加载视频…</div>
+      </div>
+      <div class="vm-foot">
+        <button type="button" class="mini-btn" id="vmOpenTab">在新标签页打开</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>
