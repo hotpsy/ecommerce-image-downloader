@@ -6,7 +6,7 @@
 
 一个独立的 Chrome 扩展（Manifest V3），当前支持**京东**与**淘宝/天猫**。在商品详情页自动抓取主图、SKU 图、详情图和视频，支持按分类/单张自由勾选并合并打包、悬浮查看高清大图、用系统文件夹选择窗口指定任意保存目录。全部代码为独立编写，零第三方依赖，不依赖任何服务端、账号或付费授权。
 
-<img width="2414" height="1262" alt="图1" src="https://github.com/user-attachments/assets/8f68b326-bb4d-4365-b594-b88e4befa840" />
+<img width="2414" height="1262" alt="图1" src="https://github.com/user-attachments/assets/382d5781-616a-40fa-ab2e-56afad37837a" />
 <img width="625" height="1207" alt="图2" src="https://github.com/user-attachments/assets/7deaa7a0-1180-4cf6-a2ea-14bfc24c3286" />
 <img width="610" height="1172" alt="图3" src="https://github.com/user-attachments/assets/f41e3dec-6065-4d9d-95b0-7724fd215570" />
 
